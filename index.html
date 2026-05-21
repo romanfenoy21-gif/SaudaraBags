@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAUDARA — Tu estilo, tu cartera</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ── CSS VARIABLES ─────────────────────────────── */
+  :root {
+    --surface: #faf9f6;
+    --surface-dim: #dbdad7;
+    --surface-low: #f4f3f1;
+    --surface-container: #efeeeb;
+    --surface-high: #e9e8e5;
+    --surface-highest: #e3e2e0;
+    --on-surface: #1a1c1a;
+    --on-surface-variant: #4e453d;
+    --outline: #80756c;
+    --outline-variant: #d2c4ba;
+    --primary: #33210d;
+    --primary-container: #4b3621;
+    --on-primary: #ffffff;
+    --on-primary-container: #bd9f83;
+    --secondary: #695c4f;
+    --secondary-container: #f2dfcf;
+    --on-secondary-container: #6f6255;
+    --inverse-surface: #2f312f;
+    --inverse-on-surface: #f2f1ee;
+    --primary-fixed: #fedcbe;
+    --primary-fixed-dim: #e1c1a4;
+    --error: #ba1a1a;
+
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Montserrat', sans-serif;
+
+    --radius-sm: 0.25rem;
+    --radius: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-full: 9999px;
+
+    --section-gap: 120px;
+    --container-max: 1280px;
+    --gutter: 24px;
+  }
+
+  /* ── RESET ─────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; width: 100%; object-fit: cover; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── UTILITY ───────────────────────────────────── */
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 64px;
+  }
+  .label-caps {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--on-surface);
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  /* ── ANNOUNCEMENT BAR ──────────────────────────── */
+  .announcement-bar {
+    background: var(--primary);
+    color: var(--on-primary);
+    text-align: center;
+    padding: 9px 16px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── NAVIGATION ────────────────────────────────── */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 249, 246, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--outline-variant);
+    transition: background 0.3s;
+  }
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 64px;
+    max-width: var(--container-max);
+    margin: 0 auto;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--on-surface);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .nav-icons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--on-surface);
+    transition: color 0.2s;
+  }
+  .nav-icons button:hover { color: var(--primary); }
+  .cart-badge {
+    position: relative;
+  }
+  .cart-badge span {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: var(--primary);
+    color: white;
+    font-size: 9px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  /* ── HERO ──────────────────────────────────────── */
+  .hero {
+    position: relative;
+    height: 88vh;
+    min-height: 560px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      #c4a882 0%,
+      #b89468 20%,
+      #8a6845 45%,
+      #6b4f34 65%,
+      #4a3424 80%,
+      #2e1f12 100%
+    );
+  }
+  /* Subtle leather texture overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(196, 168, 130, 0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 20% 70%, rgba(74, 52, 36, 0.4) 0%, transparent 50%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 64px 80px;
+    max-width: var(--container-max);
+    margin: 0 auto;
+  }
+  .hero-text {
+    max-width: 520px;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--primary-fixed-dim);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--primary-fixed-dim); }
+  .hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  /* ── BUTTONS ───────────────────────────────────── */
+  .btn-primary {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover {
+    background: var(--primary-container);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, transform 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: #ffffff;
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-1px);
+  }
+  .btn-outline-dark {
+    display: inline-block;
+    background: transparent;
+    color: var(--primary);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--outline-variant);
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .btn-outline-dark:hover {
+    border-color: var(--primary);
+    background: var(--surface-container);
+  }
+
+  /* ── TRUST BAR ─────────────────────────────────── */
+  .trust-bar {
+    background: var(--surface-low);
+    border-top: 1px solid var(--outline-variant);
+    border-bottom: 1px solid var(--outline-variant);
+    padding: 28px 64px;
+  }
+  .trust-bar-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .trust-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--secondary);
+  }
+  .trust-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  /* ── COLLECTIONS ───────────────────────────────── */
+  .section { padding: var(--section-gap) 0; }
+  .section-sm { padding: 72px 0; }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .collection-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    aspect-ratio: 3/4;
+    cursor: pointer;
+  }
+  .collection-card-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .collection-card:hover .collection-card-bg { transform: scale(1.04); }
+  .collection-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30,18,8,0.75) 0%, rgba(30,18,8,0.1) 50%, transparent 100%);
+  }
+  .collection-card-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  /* Collection card backgrounds */
+  .col-1 .collection-card-bg { background: linear-gradient(145deg, #c4a882 0%, #8a6845 100%); }
+  .col-2 .collection-card-bg { background: linear-gradient(145deg, #a08060 0%, #5c3d22 100%); }
+  .col-3 .collection-card-bg { background: linear-gradient(145deg, #7a5c42 0%, #3d2512 100%); }
+  .col-4 .collection-card-bg { background: linear-gradient(145deg, #b89468 0%, #6b4a2a 100%); }
+
+  /* Leather texture SVG pattern inside cards */
+  .collection-card-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Bag silhouette shapes */
+  .col-1 .bag-shape, .col-2 .bag-shape, .col-3 .bag-shape, .col-4 .bag-shape {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    width: 65%;
+    opacity: 0.9;
+  }
+
+  /* ── PRODUCTS ──────────────────────────────────── */
+  .products-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .products-header-left { display: flex; flex-direction: column; gap: 4px; }
+  .view-all {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    border-bottom: 1px solid var(--outline-variant);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .view-all:hover { color: var(--primary); border-color: var(--primary); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    cursor: pointer;
+    group: true;
+  }
+  .product-image-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface-container);
+    aspect-ratio: 1;
+    margin-bottom: 16px;
+  }
+  .product-image-wrap:hover .product-img-overlay { opacity: 1; }
+  .product-image-bg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-card:hover .product-image-bg { transform: scale(1.03); }
+  .product-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(51, 33, 13, 0.04);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 16px;
+  }
+  .product-img-overlay button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transform: translateY(8px);
+    transition: transform 0.3s;
+  }
+  .product-card:hover .product-img-overlay button { transform: translateY(0); }
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+  }
+  .product-badge.new { background: var(--secondary); }
+  .product-badge.sale { background: var(--error); }
+  .product-name {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--on-surface);
+    margin-bottom: 4px;
+  }
+  .product-price {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--on-surface-variant);
+  }
+
+  /* Product placeholder bags (SVG-based) */
+  .bag-visual {
+    width: 70%;
+    height: 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── CTA BANNER ────────────────────────────────── */
+  .cta-banner {
+    position: relative;
+    overflow: hidden;
+    background: var(--primary-container);
+    padding: 100px 64px;
+    text-align: center;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 100% at 30% 50%, rgba(196, 168, 130, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 80% 20%, rgba(255,220,190,0.07) 0%, transparent 50%);
+  }
+  /* Decorative stitching lines */
+  .cta-banner::after {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-xl);
+    pointer-events: none;
+  }
+  .cta-content { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: var(--font-serif);
+    font-size: 44px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--primary-fixed);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .cta-subtitle {
+    font-family: var(--font-serif);
+    font-size: 44px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 36px;
+  }
+  .btn-cta {
+    display: inline-block;
+    background: transparent;
+    color: var(--primary-fixed);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: 1px solid rgba(254,220,190,0.5);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-cta:hover {
+    background: rgba(254,220,190,0.1);
+    border-color: var(--primary-fixed);
+  }
+
+  /* ── TESTIMONIALS ──────────────────────────────── */
+  .testimonials-section { background: var(--surface-low); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testimonial-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    border: 1px solid var(--outline-variant);
+    box-shadow: 0 4px 40px rgba(51,33,13,0.04);
+  }
+  .stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+  .stars svg { color: #c4a055; }
+  .testimonial-text {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--on-surface-variant);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .testimonial-author {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--on-surface);
+  }
+
+  /* ── INSTAGRAM ─────────────────────────────────── */
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .insta-item {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .insta-item:hover .insta-overlay { opacity: 1; }
+  .insta-bg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease;
+  }
+  .insta-item:hover .insta-bg { transform: scale(1.05); }
+  .insta-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(51,33,13,0.45);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .insta-overlay svg { color: white; width: 28px; height: 28px; }
+  .instagram-cta { text-align: center; }
+
+  /* Insta colors */
+  .insta-1 .insta-bg { background: linear-gradient(135deg, #c4a882 0%, #8a6845 100%); }
+  .insta-2 .insta-bg { background: linear-gradient(135deg, #a08060 0%, #5c3d22 100%); }
+  .insta-3 .insta-bg { background: linear-gradient(135deg, #7a5c42 0%, #3d2512 100%); }
+  .insta-4 .insta-bg { background: linear-gradient(145deg, #2d1e10 0%, #6b4a2a 100%); }
+  .insta-5 .insta-bg { background: linear-gradient(135deg, #b89468 0%, #7a5c35 100%); }
+
+  /* ── NEWSLETTER ────────────────────────────────── */
+  .newsletter-section {
+    background: var(--inverse-surface);
+    padding: 72px 0;
+  }
+  .newsletter-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .newsletter-title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--inverse-on-surface);
+    margin-bottom: 8px;
+  }
+  .newsletter-sub {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: rgba(242,241,238,0.6);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .newsletter-input {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-right: none;
+    padding: 14px 20px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--inverse-on-surface);
+    outline: none;
+    border-radius: var(--radius) 0 0 var(--radius);
+    transition: border-color 0.2s;
+  }
+  .newsletter-input::placeholder { color: rgba(242,241,238,0.35); }
+  .newsletter-input:focus { border-color: rgba(255,255,255,0.3); }
+  .newsletter-btn {
+    background: var(--primary-fixed-dim);
+    color: var(--primary);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .newsletter-btn:hover { background: var(--primary-fixed); }
+
+  /* ── FOOTER ────────────────────────────────────── */
+  .footer {
+    background: var(--surface-low);
+    border-top: 1px solid var(--outline-variant);
+    padding: 64px 0 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo {
+    font-size: 20px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .footer-tagline {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--on-surface-variant);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 240px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 12px;
+  }
+  .footer-socials a {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--on-surface-variant);
+    transition: all 0.2s;
+  }
+  .footer-socials a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface-container);
+  }
+  .footer-col h4 {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--on-surface);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--on-surface-variant);
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--primary); }
+  .footer-bottom {
+    border-top: 1px solid var(--outline-variant);
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--outline);
+  }
+  .footer-payments {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .payment-pill {
+    background: var(--surface-container);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--on-surface-variant);
+  }
+
+  /* ── ANIMATIONS ────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ────────────────────────────────────── */
+  @media (max-width: 768px) {
+    :root { --section-gap: 64px; }
+    .container { padding: 0 20px; }
+    .navbar-inner { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 20px 48px; }
+    .hero-title { font-size: 36px; }
+    .trust-bar { padding: 20px; }
+    .trust-bar-inner { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .collections-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cta-banner { padding: 64px 20px; }
+    .cta-title, .cta-subtitle { font-size: 30px; }
+    .trust-bar { display: none; }
+    .insta-4, .insta-5 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  Envío gratis a todo el país en compras superiores a $80.000 ARS
+</div>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="nav-logo">Saudara</a>
+    <ul class="nav-links">
+      <li><a href="#">Novedades</a></li>
+      <li><a href="#">Carteras</a></li>
+      <li><a href="#">Mochilas</a></li>
+      <li><a href="#">Ofertas</a></li>
+      <li><a href="#">Nosotras</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button aria-label="Buscar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button aria-label="Favoritos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="cart-badge" aria-label="Carrito">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>2</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <!-- Decorative bag silhouette -->
+  <svg style="position:absolute;right:8%;top:50%;transform:translateY(-50%);width:38%;max-width:500px;opacity:0.18;pointer-events:none;" viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="120" width="320" height="200" rx="28" fill="#fedcbe"/>
+    <path d="M140 120 C140 70 160 44 200 44 C240 44 260 70 260 120" stroke="#fedcbe" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <rect x="160" y="200" width="80" height="40" rx="8" fill="#c4a882"/>
+    <circle cx="200" cy="220" r="8" fill="#fedcbe"/>
+    <line x1="185" y1="220" x2="215" y2="220" stroke="#fedcbe" stroke-width="3"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Nueva Colección Otoño 2025</p>
+      <h1 class="hero-title">Tu estilo,<br><em>tu cartera</em></h1>
+      <p class="hero-subtitle">Carteras artesanales que traducen la historia del cuero argentino en diseño contemporáneo.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Ver Colección</a>
+        <a href="#" class="btn-secondary">Descubrir</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item reveal">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1.5a2 2 0 1 1-3 0H8a2 2 0 1 1-3 0H3"/></svg>
+      <span class="trust-label">Envío a todo el país</span>
+    </div>
+    <div class="trust-item reveal reveal-delay-1">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span class="trust-label">Cambios y devoluciones</span>
+    </div>
+    <div class="trust-item reveal reveal-delay-2">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+      <span class="trust-label">Hasta 6 cuotas sin interés</span>
+    </div>
+    <div class="trust-item reveal reveal-delay-3">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span class="trust-label">Calidad artesanal</span>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Explorá nuestras colecciones</h2>
+    <div class="collections-grid">
+      <div class="collection-card col-1 reveal">
+        <div class="collection-card-bg"></div>
+        <div class="collection-card-overlay"></div>
+        <svg class="bag-shape" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="70" width="160" height="100" rx="12" fill="rgba(255,255,255,0.25)"/>
+          <path d="M70 70 C70 40 80 26 100 26 C120 26 130 40 130 70" stroke="rgba(255,255,255,0.4)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <rect x="75" y="108" width="50" height="24" rx="5" fill="rgba(255,255,255,0.15)"/>
+        </svg>
+        <span class="collection-card-label">Carteras<br>de Mano</span>
+      </div>
+      <div class="collection-card col-2 reveal reveal-delay-1">
+        <div class="collection-card-bg"></div>
+        <div class="collection-card-overlay"></div>
+        <svg class="bag-shape" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="55" width="140" height="115" rx="14" fill="rgba(255,255,255,0.22)"/>
+          <path d="M60 55 C60 30 75 16 100 16 C125 16 140 30 140 55" stroke="rgba(255,255,255,0.4)" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M30 85 L170 85" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <rect x="80" y="95" width="40" height="30" rx="5" fill="rgba(255,255,255,0.15)"/>
+        </svg>
+        <span class="collection-card-label">Bandoleras</span>
+      </div>
+      <div class="collection-card col-3 reveal reveal-delay-2">
+        <div class="collection-card-bg"></div>
+        <div class="collection-card-overlay"></div>
+        <svg class="bag-shape" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="35" y="60" width="130" height="130" rx="16" fill="rgba(255,255,255,0.2)"/>
+          <path d="M70 60 C70 20 80 10 100 10 C120 10 130 20 130 60" stroke="rgba(255,255,255,0.35)" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M35 90 L165 90" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+          <circle cx="100" cy="130" r="14" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+        </svg>
+        <span class="collection-card-label">Mochilas</span>
+      </div>
+      <div class="collection-card col-4 reveal reveal-delay-3">
+        <div class="collection-card-bg"></div>
+        <div class="collection-card-overlay"></div>
+        <svg class="bag-shape" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="130" rx="80" ry="30" fill="rgba(255,255,255,0.08)"/>
+          <path d="M30 85 Q30 50 100 50 Q170 50 170 85 L170 130 Q170 160 100 160 Q30 160 30 130 Z" fill="rgba(255,255,255,0.22)"/>
+          <path d="M60 50 C60 26 75 14 100 14 C125 14 140 26 140 50" stroke="rgba(255,255,255,0.4)" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <circle cx="100" cy="108" r="10" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        </svg>
+        <span class="collection-card-label">Edición<br>Limitada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section-sm" style="padding-top:0;">
+  <div class="container">
+    <div class="products-header reveal">
+      <div class="products-header-left">
+        <span class="label-caps">Sin favoritas</span>
+        <h2 style="font-family:var(--font-serif);font-size:28px;font-weight:500;color:var(--on-surface);">Productos Destacados</h2>
+      </div>
+      <a href="#" class="view-all">Ver todos</a>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card reveal">
+        <div class="product-image-wrap">
+          <div class="product-image-bg" style="background:linear-gradient(145deg,#d4b896 0%,#a07850 100%);">
+            <svg class="bag-visual" viewBox="0 0 160 150" fill="none"><rect x="15" y="60" width="130" height="85" rx="10" fill="rgba(255,255,255,0.35)"/><path d="M50 60 C50 35 62 22 80 22 C98 22 110 35 110 60" stroke="rgba(255,255,255,0.6)" stroke-width="8" stroke-linecap="round" fill="none"/><rect x="58" y="94" width="44" height="22" rx="4" fill="rgba(255,255,255,0.2)"/><circle cx="80" cy="105" r="5" fill="rgba(255,255,255,0.4)"/></svg>
+          </div>
+          <div class="product-img-overlay"><button>Agregar al carrito</button></div>
+        </div>
+        <p class="product-name">Clara Pampa</p>
+        <p class="product-price">$43.000 ARS</p>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-image-wrap">
+          <div class="product-image-bg" style="background:linear-gradient(145deg,#c09070 0%,#7a5030 100%);">
+            <svg class="bag-visual" viewBox="0 0 160 150" fill="none"><rect x="10" y="50" width="140" height="95" rx="12" fill="rgba(255,255,255,0.3)"/><path d="M40 50 C40 22 56 10 80 10 C104 10 120 22 120 50" stroke="rgba(255,255,255,0.5)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M10 78 L150 78" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><rect x="55" y="86" width="50" height="28" rx="5" fill="rgba(255,255,255,0.2)"/></svg>
+          </div>
+          <div class="product-img-overlay"><button>Agregar al carrito</button></div>
+          <span class="product-badge new">Nuevo</span>
+        </div>
+        <p class="product-name">Tina Austral</p>
+        <p class="product-price">$62.000 ARS</p>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-image-wrap">
+          <div class="product-image-bg" style="background:linear-gradient(145deg,#8a6845 0%,#3d2010 100%);">
+            <svg class="bag-visual" viewBox="0 0 160 150" fill="none"><path d="M20 90 Q20 55 80 55 Q140 55 140 90 L140 130 Q140 155 80 155 Q20 155 20 130 Z" fill="rgba(255,255,255,0.28)"/><path d="M50 55 C50 30 62 18 80 18 C98 18 110 30 110 55" stroke="rgba(255,255,255,0.5)" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="80" cy="110" r="10" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/></svg>
+          </div>
+          <div class="product-img-overlay"><button>Agregar al carrito</button></div>
+        </div>
+        <p class="product-name">Bariloche Suiza</p>
+        <p class="product-price">$58.000 ARS</p>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-image-wrap">
+          <div class="product-image-bg" style="background:linear-gradient(145deg,#2a1a0e 0%,#5a3a20 100%);">
+            <svg class="bag-visual" viewBox="0 0 160 150" fill="none"><rect x="18" y="58" width="124" height="88" rx="9" fill="rgba(255,255,255,0.22)"/><path d="M42 58 C42 32 56 20 80 20 C104 20 118 32 118 58" stroke="rgba(255,255,255,0.45)" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="60" y="88" width="40" height="20" rx="4" fill="rgba(255,255,255,0.18)"/><line x1="75" y1="98" x2="85" y2="98" stroke="rgba(255,255,255,0.5)" stroke-width="2"/></svg>
+          </div>
+          <div class="product-img-overlay"><button>Agregar al carrito</button></div>
+        </div>
+        <p class="product-name">Tierra Oscura</p>
+        <p class="product-price">$55.000 ARS</p>
+      </div>
+      <!-- Product 5 -->
+      <div class="product-card reveal">
+        <div class="product-image-wrap">
+          <div class="product-image-bg" style="background:linear-gradient(145deg,#e0c4a0 0%,#b08060 100%);">
+            <svg class="bag-visual" viewBox="0 0 160 150" fill="none"><rect x="20" y="65" width="120" height="80" rx="14" fill="rgba(255,255,255,0.3)"/><path d="M50 65 C50 42 62 28 80 28 C98 28 110 42 110 65" stroke="rgba(255,255,255,0.55)" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="80" cy="108" rx="20" ry="8" fill="rgba(255,255,255,0.15)"/></svg>
+          </div>
+          <div class="product-img-overlay"><button>Agregar al carrito</button></div>
+        </div>
+        <p class="product-name">Maison Aurora</p>
+        <p class="product-price">$89.000 ARS</p>
+      </div>
+      <!-- Product 6 -->
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-image-wrap">
+          <div class="product-image-bg" style="background:linear-gradient(145deg,#b8a090 0%,#786050 100%);">
+            <svg class="bag-visual" viewBox="0 0 160 150" fill="none"><path d="M25 75 Q25 48 80 48 Q135 48 135 75 L135 122 Q135 148 80 148 Q25 148 25 122 Z" fill="rgba(255,255,255,0.26)"/><path d="M55 48 C55 24 66 12 80 12 C94 12 105 24 105 48" stroke="rgba(255,255,255,0.5)" stroke-width="7" fill="none" stroke-linecap="round"/><line x1="25" y1="75" x2="135" y2="75" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/></svg>
+          </div>
+          <div class="product-img-overlay"><button>Agregar al carrito</button></div>
+          <span class="product-badge sale">Sale</span>
+        </div>
+        <p class="product-name">Sobre Luna</p>
+        <p class="product-price">$30.000 ARS</p>
+      </div>
+      <!-- Product 7 -->
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-image-wrap">
+          <div class="product-image-bg" style="background:linear-gradient(145deg,#6a5040 0%,#2e1a0c 100%);">
+            <svg class="bag-visual" viewBox="0 0 160 150" fill="none"><rect x="15" y="52" width="130" height="95" rx="13" fill="rgba(255,255,255,0.24)"/><path d="M38 52 C38 24 54 12 80 12 C106 12 122 24 122 52" stroke="rgba(255,255,255,0.45)" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="80" cy="100" r="12" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/></svg>
+          </div>
+          <div class="product-img-overlay"><button>Agregar al carrito</button></div>
+        </div>
+        <p class="product-name">Tina Patagonia</p>
+        <p class="product-price">$68.000 ARS</p>
+      </div>
+      <!-- Product 8 -->
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-image-wrap">
+          <div class="product-image-bg" style="background:linear-gradient(145deg,#c87830 0%,#7a4010 100%);">
+            <svg class="bag-visual" viewBox="0 0 160 150" fill="none"><rect x="22" y="62" width="116" height="84" rx="11" fill="rgba(255,255,255,0.28)"/><path d="M48 62 C48 38 62 26 80 26 C98 26 112 38 112 62" stroke="rgba(255,255,255,0.55)" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="62" y="92" width="36" height="18" rx="4" fill="rgba(255,255,255,0.2)"/><line x1="72" y1="101" x2="88" y2="101" stroke="rgba(255,255,255,0.45)" stroke-width="2"/></svg>
+          </div>
+          <div class="product-img-overlay"><button>Agregar al carrito</button></div>
+        </div>
+        <p class="product-name">Butterscotch</p>
+        <p class="product-price">$66.000 ARS</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-content reveal">
+    <p class="cta-title">Cada cartera cuenta una historia.</p>
+    <p class="cta-subtitle">¿Cuál será la tuya?</p>
+    <a href="#" class="btn-cta">Nuestra Historia</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="container">
+    <h2 class="section-title reveal">Lo que dicen nuestras clientas</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"La cartera que compré es una maravilla. El cuero es suave pero resistente, y después de un año de uso se ha curtido preciosamente. Tuve muchos cumplidos de amigas que me pidieron donde la compré."</p>
+        <span class="testimonial-author">— Valeria M.</span>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Llevé la Tina Austral en mi viaje a París y recibí más recomendaciones por ella que por cualquier cartera que haya tenido antes. La calidad del cuero argentino realmente se ve en cada costura."</p>
+        <span class="testimonial-author">— Martina F.</span>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Fue un regalo para mí misma y fue la mejor decisión. Después de cinco años sigo usando la Clara Pampa todos los días. Es una inversión que vale absolutamente cada peso."</p>
+        <span class="testimonial-author">— Valentina R.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="section-sm">
+  <div class="container">
+    <h2 class="section-title reveal">Seguinos en Instagram</h2>
+    <div class="instagram-grid reveal">
+      <div class="insta-item insta-1">
+        <div class="insta-bg"></div>
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </div>
+      <div class="insta-item insta-2">
+        <div class="insta-bg"></div>
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </div>
+      <div class="insta-item insta-3">
+        <div class="insta-bg"></div>
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </div>
+      <div class="insta-item insta-4">
+        <div class="insta-bg"></div>
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </div>
+      <div class="insta-item insta-5">
+        <div class="insta-bg"></div>
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="instagram-cta reveal">
+      <a href="#" class="btn-outline-dark">Ver Perfil</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner reveal">
+      <h3 class="newsletter-title">Sumate a nuestra comunidad</h3>
+      <p class="newsletter-sub">Suscribite y recibí un 10% de descuento en tu primera compra, además de novedades exclusivas.</p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="tu@email.com">
+        <button class="newsletter-btn">Suscribirme</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Saudara</a>
+        <p class="footer-tagline">Carteras de cuero artesanal argentino. Diseño contemporáneo con raíces en la tradición del cuero nacional.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.24-5.26 1.24-5.26s-.32-.63-.32-1.57c0-1.47.85-2.57 1.91-2.57.9 0 1.34.68 1.34 1.49 0 .91-.58 2.27-.88 3.52-.25 1.05.52 1.9 1.55 1.9 1.86 0 3.11-2.4 3.11-5.25 0-2.16-1.46-3.67-3.55-3.67-2.42 0-3.84 1.82-3.84 3.7 0 .73.28 1.52.63 1.95.07.08.08.16.06.24-.06.27-.21.85-.24.97-.04.16-.13.19-.29.12-1.1-.51-1.79-2.13-1.79-3.43 0-2.79 2.03-5.36 5.85-5.36 3.07 0 5.46 2.19 5.46 5.11 0 3.05-1.92 5.5-4.59 5.5-.9 0-1.74-.47-2.03-1.02l-.55 2.07c-.2.77-.74 1.73-1.1 2.32.83.26 1.71.4 2.62.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#">Novedades</a></li>
+          <li><a href="#">Carteras</a></li>
+          <li><a href="#">Bandoleras</a></li>
+          <li><a href="#">Mochilas</a></li>
+          <li><a href="#">Ofertas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Atención al cliente</h4>
+        <ul>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Envíos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Carteras personalizadas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legales</h4>
+        <ul>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Garantía</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Saudara · Todos los derechos reservados</p>
+      <div class="footer-payments">
+        <span class="payment-pill">VISA</span>
+        <span class="payment-pill">Mastercard</span>
+        <span class="payment-pill">MercadoPago</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL REVEAL SCRIPT -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
